@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora TISS-28 - Complejo Sanitario Favaloro Molas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #004a8f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .header h2 {
+            font-size: 1.1rem;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .calculator {
+            padding: 20px;
+        }
+        
+        .section-title {
+            color: #004a8f;
+            margin: 20px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaeaea;
+            font-size: 1.2rem;
+        }
+        
+        .items-grid {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .item:hover {
+            background: #e9ecef;
+            border-color: #004a8f;
+        }
+        
+        .item input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        
+        .item-text {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+        
+        .item-score {
+            background: #004a8f;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 25px 0;
+            border: 2px solid #90caf9;
+        }
+        
+        .total-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #004a8f;
+            margin: 10px 0;
+        }
+        
+        .recommendation {
+            font-size: 1rem;
+            color: #004a8f;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .explanation h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .explanation ul {
+            padding-left: 20px;
+        }
+        
+        .explanation li {
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            font-style: italic;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .calculator {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .header h2 {
+                font-size: 1rem;
+            }
+            
+            .item {
+                padding: 10px;
+            }
+            
+            .item-text {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>COMPLEJO SANITARIO FAVALORO MOLAS</h1>
+            <h2>Calculadora TISS-28 Adaptado</h2>
+        </div>
+
+        <div class="calculator">
+            <h3 class="section-title">Procedimientos Independientes</h3>
+            <div class="items-grid" id="independent-items">
+                <!-- Los items se generarán automáticamente con JavaScript -->
+            </div>
+
+            <h3 class="section-title">Grupos Exclusivos (solo una opción por grupo)</h3>
+            <div id="exclusive-groups">
+                <!-- Los grupos se generarán automáticamente con JavaScript -->
+            </div>
+
+            <div class="result-box">
+                <div>Puntuación Total TISS-28</div>
+                <div class="total-score" id="total-score">0</div>
+                <div class="recommendation" id="recommendation"></div>
+            </div>
+
+            <div class="explanation">
+                <h3>Distribución Enfermero-Paciente según puntuación TISS-28:</h3>
+                <ul>
+                    <li><strong>Menos de 20 puntos:</strong> 1 enfermero cada 4-5 pacientes</li>
+                    <li><strong>20-39 puntos:</strong> 1 enfermero cada 2-3 pacientes</li>
+                    <li><strong>40-59 puntos:</strong> 1 enfermero cada 1-2 pacientes</li>
+                    <li><strong>60 puntos o más:</strong> 1 enfermero por paciente</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            DIEGO DISTEL®
+        </div>
+    </div>
+
+    <script>
+        // Datos de los items TISS-28
+        const independentItems = [
+            { id: 1, text: "Monitorización estandar, constantes horarias, balance hídrico", score: 5 },
+            { id: 2, text: "Análisis de bioquímica y hematología", score: 5 },
+            { id: 7, text: "Manejo de drenaje de cirugías cardiovascular", score: 3 },
+            { id: 10, text: "Cuidados de la vía aérea artificial", score: 2 },
+            { id: 11, text: "Fisioterapia respiratoria, aerosolterapia, aspiración secreciones por TOT", score: 2 },
+            { id: 14, text: "Reposición intravenosa de gran cantidad de líquidos (> 3 L/m2/dia)", score: 4 },
+            { id: 15, text: "Catéter arterial periférico", score: 5 },
+            { id: 16, text: "Catéter venoso central", score: 4 },
+            { id: 17, text: "RCP en las últimas 24 h", score: 4 },
+            { id: 18, text: "Técnicas de hemofiltración/Diálisis", score: 4 },
+            { id: 19, text: "Monitorización de diuresis por sonda vesical", score: 2 },
+            { id: 20, text: "Diuresis forzada por sobrecarga de fluídos", score: 4 },
+            { id: 21, text: "Monitorización de Presión Intracraneal", score: 4 },
+            { id: 22, text: "Tratamiento de complicaciones metabólicas, acidosis, alcalosis", score: 3 },
+            { id: 23, text: "Nutrición Parenteral", score: 3 },
+            { id: 24, text: "Nutrición Enteral", score: 3 },
+            { id: 25, text: "Acondicionamiento de accesos vasculares", score: 1 },
+            { id: 26, text: "Sangrado masivo", score: 5 },
+            { id: 27, text: "Cirugía mayor/cardiovascular", score: 5 },
+            { id: 28, text: "Control estricto de glucemia", score: 1 }
+        ];
+
+        const exclusiveGroups = [
+            {
+                name: "medication",
+                title: "Medicación",
+                items: [
+                    { id: 3, text: "Medicación única iv, im, sc, oral o por SNG", score: 3 },
+                    { id: 4, text: "Medicación múltiple o continua intravenosa", score: 4 }
+                ]
+            },
+            {
+                name: "dressings",
+                title: "Cambios de apósitos",
+                items: [
+                    { id: 5, text: "Cambios rutinarios de apósitos, cuidados y prevención de decúbitos", score: 1 },
+                    { id: 6, text: "Cambios frecuentes de apósitos. Cura de heridas extensas", score: 4 }
+                ]
+            },
+            {
+                name: "ventilation",
+                title: "Ventilación",
+                items: [
+                    { id: 8, text: "Ventilación Mecánica (cualquier modalidad), con o sin PEEP o relajantes", score: 5 },
+                    { id: 9, text: "Ventilación espontánea por tubo traqueal o traqueostomía sin CPAP, oxigenoterapia", score: 3 }
+                ]
+            },
+            {
+                name: "vasoactive",
+                title: "Medicación vasoactiva",
+                items: [
+                    { id: 12, text: "Una medicación vasoactiva", score: 3 },
+                    { id: 13, text: "Múltiples drogas vasoactivas", score: 5 }
+                ]
+            }
+        ];
+
+        // Generar items independientes
+        function generateIndependentItems() {
+            const container = document.getElementById('independent-items');
+            independentItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `
+                    <input type="checkbox" id="item${item.id}" name="item${item.id}" value="${item.score}">
+                    <div class="item-text">${item.id}. ${item.text}</div>
+                    <div class="item-score">${item.score} pts</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Generar grupos exclusivos
+        function generateExclusiveGroups() {
+            const container = document.getElementById('exclusive-groups');
+            exclusiveGroups.forEach(group => {
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'exclusive-group';
+                groupDiv.innerHTML = `<h4 style="margin: 15px 0 10px 0; color: #004a8f;">${group.title}:</h4>`;
+                
+                const itemsDiv = document.createElement('div');
+                itemsDiv.className = 'items-grid';
+                
+                group.items.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'item';
+                    itemDiv.innerHTML = `
+                        <input type="radio" id="${group.name}${item.id}" name="${group.name}" value="${item.score}">
+                        <div class="item-text">${item.id}. ${item.text}</div>
+                        <div class="item-score">${item.score} pts</div>
+                    `;
+                    itemsDiv.appendChild(itemDiv);
+                });
+                
+                groupDiv.appendChild(itemsDiv);
+                container.appendChild(groupDiv);
+            });
+        }
+
+        // Calcular puntuación total
+        function calculateScore() {
+            let totalScore = 0;
+            
+            // Sumar checkboxes
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            checkboxes.forEach(checkbox => {
+                totalScore += parseInt(checkbox.value);
+            });
+            
+            // Sumar radios
+            const radios = document.querySelectorAll('input[type="radio"]:checked');
+            radios.forEach(radio => {
+                totalScore += parseInt(radio.value);
+            });
+            
+            // Actualizar display
+            document.getElementById('total-score').textContent = totalScore;
+            
+            // Actualizar recomendación
+            let recommendation = "";
+            if (totalScore < 20) {
+                recommendation = "1 enfermero cada 4-5 pacientes";
+            } else if (totalScore <= 39) {
+                recommendation = "1 enfermero cada 2-3 pacientes";
+            } else if (totalScore <= 59) {
+                recommendation = "1 enfermero cada 1-2 pacientes";
+            } else {
+                recommendation = "1 enfermero por paciente";
+            }
+            
+            document.getElementById('recommendation').textContent = recommendation;
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            generateIndependentItems();
+            generateExclusiveGroups();
+            
+            // Agregar event listeners
+            const allInputs = document.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+            allInputs.forEach(input => {
+                input.addEventListener('change', calculateScore);
+                input.addEventListener('click', calculateScore);
+            });
+            
+            // Calcular puntuación inicial
+            calculateScore();
+        });
+    </script>
+</body>
+</html>
